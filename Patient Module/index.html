@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Module - Hospital Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    <!-- TOPBAR -->
+    <div class="topbar">
+        <h1>🏥 Hospital Management System</h1>
+        <div class="nav-links">
+            <span class="active" onclick="updateActiveNav(this)">Patient Portal</span>
+            <span onclick="updateActiveNav(this)">Notifications 🔔</span>
+            <span onclick="updateActiveNav(this)">Support 💬</span>
+            <span class="profile-dropdown" onclick="toggleProfileDropdown()">
+                John Doe ▾
+                <div class="dropdown-menu hidden" id="profileDropdown">
+                    <div class="dropdown-item">Profile Settings</div>
+                    <div class="dropdown-item">Change Password</div>
+                    <div class="dropdown-item">Preferences</div>
+                    <hr>
+                    <div class="dropdown-item logout">Logout</div>
+                </div>
+            </span>
+        </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>📋 Menu</h2>
+        </div>
+        <div class="menu-item dashboard active" onclick="showScreen('dashboard')">📊 Dashboard</div>
+        <div class="menu-item profile" onclick="showScreen('profile')">👤 Patient Profile</div>
+        <div class="menu-item appointments" onclick="showScreen('appointments')">📅 Appointments</div>
+        <div class="menu-item medical" onclick="showScreen('medical')">📋 Medical Records</div>
+        <div class="menu-item prescriptions" onclick="showScreen('prescriptions')">💊 Prescriptions</div>
+        <div class="menu-item test" onclick="showScreen('labtest')">🔬 Lab Tests</div>
+        <div class="menu-item billing" onclick="showScreen('billing')">💰 Billing</div>
+        <div class="menu-item insurance" onclick="showScreen('insurance')">🛡️ Insurance</div>
+        <div class="menu-item documents" onclick="showScreen('documents')">📂 Documents</div>
+        <div class="menu-item feedback" onclick="showScreen('feedback')">⭐ Feedback</div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <!-- Dashboard Screen -->
+        <div id="dashboard" class="screen">
+            <div class="breadcrumb">Home <span>/</span> Dashboard</div>
+            <div class="page-title">Welcome, John Doe! 👋</div>
+            <div id="dashboardContent"></div>
+        </div>
+
+        <!-- Profile Screen -->
+        <div id="profile" class="screen hidden">
+            <div class="breadcrumb">Home <span>/</span> Patient Profile</div>
+            <div class="page-title">Patient Profile</div>
+            <div id="profileContent"></div>
+        </div>
+
+        <!-- Appointments Screen -->
+        <div id="appointments" class="screen hidden">
+            <div class="breadcrumb">Home <span>/</span> Appointments</div>
+            <div class="page-title">Manage Appointments</div>
+            <div id="appointmentsContent"></div>
+        </div>
+
+        <!-- Medical Records Screen -->
+        <div id="medical" class="screen hidden">
+            <div class="breadcrumb">Home <span>/</span> Medical Records</div>
+            <div class="page-title">Medical Records</div>
+            <div id="medicalContent"></div>
+        </div>
+
+        <!-- Prescriptions Screen -->
+        <div id="prescriptions" class="screen hidden">
+            <div class="breadcrumb">Home <span>/</span> Prescriptions</div>
+            <div class="page-title">Prescriptions &amp; Medications</div>
+            <div id="prescriptionsContent"></div>
+        </div>
+
+        <!-- Lab Tests Screen -->
+        <div id="labtest" class="screen hidden">
+            <div class="breadcrumb">Home <span>/</span> Lab Tests</div>
+            <div class="page-title">Laboratory Tests</div>
+            <div id="labtestContent"></div>
+        </div>
+
+        <!-- Billing Screen -->
+        <div id="billing" class="screen hidden">
+            <div class="breadcrumb">Home <span>/</span> Billing</div>
+            <div class="page-title">Billing &amp; Payment</div>
+            <div id="billingContent"></div>
+        </div>
+
+        <!-- Insurance Screen -->
+        <div id="insurance" class="screen hidden">
+            <div class="breadcrumb">Home <span>/</span> Insurance</div>
+            <div class="page-title">Insurance Information</div>
+            <div id="insuranceContent"></div>
+        </div>
+
+        <!-- Documents Screen -->
+        <div id="documents" class="screen hidden">
+            <div class="breadcrumb">Home <span>/</span> Documents</div>
+            <div class="page-title">Medical Documents &amp; Reports</div>
+            <div id="documentsContent"></div>
+        </div>
+
+        <!-- Feedback Screen -->
+        <div id="feedback" class="screen hidden">
+            <div class="breadcrumb">Home <span>/</span> Feedback</div>
+            <div class="page-title">Feedback &amp; Ratings</div>
+            <div id="feedbackContent"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="data.js"></script>
+    <script src="auth.js"></script>
+    <script src="dashboard.js"></script>
+    <script src="profile.js"></script>
+    <script src="appointments.js"></script>
+    <script src="medical.js"></script>
+    <script src="prescriptions.js"></script>
+    <script src="labtest.js"></script>
+    <script src="billing.js"></script>
+    <script src="insurance.js"></script>
+    <script src="documents.js"></script>
+    <script src="feedback.js"></script>
+    <script src="main.js"></script>
+
+
+</body>
+</html>
