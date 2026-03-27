@@ -22,7 +22,7 @@
                     <div class="dropdown-item">Change Password</div>
                     <div class="dropdown-item">Preferences</div>
                     <hr>
-                    <div class="dropdown-item logout">Logout</div>
+                    <div class="dropdown-item logout" onclick="AUTH.logout()">Logout</div>
                 </div>
             </span>
         </div>
@@ -50,7 +50,7 @@
         <!-- Dashboard Screen -->
         <div id="dashboard" class="screen">
             <div class="breadcrumb">Home <span>/</span> Dashboard</div>
-            <div class="page-title">Welcome, John Doe! 👋</div>
+            <div class="page-title" id ="welcomeText">Welcome👋</div>
             <div id="dashboardContent"></div>
         </div>
 
@@ -133,6 +133,32 @@
     <script src="documents.js"></script>
     <script src="feedback.js"></script>
     <script src="main.js"></script>
+    <script>
+    // 🔐 Redirect if not logged in
+    if (!localStorage.getItem('auth_token')) {
+        window.location.href = 'login.html';
+    }
+
+    // 👤 Show logged-in user name
+    const user = JSON.parse(localStorage.getItem('user_data'));
+
+if (user) {
+    const profile = document.querySelector('.profile-dropdown');
+    profile.innerHTML = `
+        ${user.name} ▾
+        <div class="dropdown-menu hidden" id="profileDropdown">
+            <div class="dropdown-item">Profile Settings</div>
+            <div class="dropdown-item">Change Password</div>
+            <div class="dropdown-item">Preferences</div>
+            <hr>
+            <div class="dropdown-item logout" onclick="AUTH.logout()">Logout</div>
+        </div>
+    `;
+
+    // ✅ update welcome text
+    document.getElementById("welcomeText").innerText = `Welcome, ${user.name}! 👋`;
+}
+</script>
 
 
 </body>
