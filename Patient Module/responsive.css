@@ -1,0 +1,531 @@
+/* ============================================
+   RESPONSIVE DESIGN - MOBILE AND TABLET
+   ============================================ */
+ 
+/* Tablets - 1200px and below */
+@media (max-width: 1200px) {
+    .grid-4 {
+        grid-template-columns: 1fr 1fr;
+    }
+ 
+    .grid-3 {
+        grid-template-columns: 1fr 1fr;
+    }
+ 
+    .main-content {
+        padding: 25px;
+    }
+ 
+    .page-title {
+        font-size: 24px;
+    }
+}
+ 
+/* Tablets - 900px and below */
+@media (max-width: 900px) {
+    .sidebar {
+        width: 200px;
+    }
+ 
+    .main-content {
+        margin-left: 200px;
+        padding: 20px;
+    }
+ 
+    .grid,
+    .grid-3,
+    .grid-4 {
+        grid-template-columns: 1fr;
+    }
+ 
+    .topbar {
+        padding: 15px 20px;
+    }
+ 
+    .topbar h1 {
+        font-size: 20px;
+    }
+ 
+    .nav-links {
+        gap: 15px;
+    }
+ 
+    .nav-links span {
+        font-size: 13px;
+        padding: 6px 12px;
+    }
+ 
+    .menu-item {
+        padding: 12px 15px;
+        font-size: 13px;
+        gap: 8px;
+    }
+ 
+    .card {
+        padding: 20px;
+    }
+ 
+    .page-title {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+ 
+    .stat-box {
+        padding: 20px;
+    }
+ 
+    .stat-value {
+        font-size: 28px;
+    }
+ 
+    button {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+ 
+    table {
+        font-size: 12px;
+    }
+ 
+    th,
+    td {
+        padding: 8px;
+    }
+}
+ 
+/* Small Tablets - 768px and below */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 180px;
+    }
+ 
+    .main-content {
+        margin-left: 180px;
+        padding: 15px;
+    }
+ 
+    .topbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 12px 15px;
+    }
+ 
+    .topbar h1 {
+        font-size: 18px;
+    }
+ 
+    .nav-links {
+        width: 100%;
+        justify-content: space-around;
+        gap: 8px;
+    }
+ 
+    .page-title {
+        font-size: 20px;
+    }
+ 
+    .card {
+        padding: 15px;
+    }
+ 
+    .btn-group {
+        flex-direction: column;
+    }
+ 
+    button {
+        width: 100%;
+    }
+ 
+    .modal-content {
+        padding: 20px;
+    }
+}
+ 
+/* Mobile - 600px and below */
+@media (max-width: 600px) {
+    .sidebar {
+        position: fixed;
+        left: -250px;
+        width: 250px;
+        height: 100vh;
+        top: 60px;
+        transition: 0.3s;
+        background: white;
+        z-index: 99;
+        box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+    }
+ 
+    .sidebar.active {
+        left: 0;
+    }
+ 
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        top: 60px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 98;
+    }
+ 
+    .sidebar-overlay.active {
+        display: block;
+    }
+ 
+    .main-content {
+        margin-left: 0;
+        padding: 15px;
+    }
+ 
+    .topbar {
+        flex-direction: row;
+        gap: 10px;
+        padding: 12px 15px;
+        justify-content: space-between;
+    }
+ 
+    .topbar h1 {
+        font-size: 16px;
+        gap: 5px;
+    }
+ 
+    .nav-links {
+        gap: 5px;
+    }
+ 
+    .nav-links span {
+        font-size: 11px;
+        padding: 4px 8px;
+        display: none;
+    }
+ 
+    .nav-links span:last-child {
+        display: block;
+    }
+ 
+    .nav-links span:nth-child(2) {
+        display: block;
+    }
+ 
+    .page-title {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+ 
+    .breadcrumb {
+        font-size: 11px;
+        margin-bottom: 15px;
+    }
+ 
+    .card {
+        padding: 12px;
+        margin-bottom: 15px;
+    }
+ 
+    .card-title {
+        font-size: 16px;
+        margin-bottom: 15px;
+    }
+ 
+    .stat-box {
+        padding: 15px;
+    }
+ 
+    .stat-value {
+        font-size: 24px;
+    }
+ 
+    .stat-label {
+        font-size: 12px;
+    }
+ 
+    .tabs {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin-bottom: 15px;
+    }
+ 
+    .tab-button {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+ 
+    .form-group {
+        margin-bottom: 15px;
+    }
+ 
+    .form-group label {
+        font-size: 13px;
+        margin-bottom: 6px;
+    }
+ 
+    input,
+    select,
+    textarea {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+ 
+    table {
+        font-size: 11px;
+        display: block;
+        overflow-x: auto;
+    }
+ 
+    th,
+    td {
+        padding: 6px;
+    }
+ 
+    .btn-group {
+        gap: 8px;
+    }
+ 
+    button {
+        width: auto;
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+ 
+    .btn-primary,
+    .btn-success,
+    .btn-danger,
+    .btn-secondary {
+        width: 100%;
+    }
+ 
+    .modal-content {
+        width: 95%;
+        padding: 15px;
+        max-height: 95vh;
+    }
+ 
+    .modal-header {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+ 
+    .info-label {
+        font-size: 11px;
+    }
+ 
+    .info-value {
+        font-size: 14px;
+    }
+ 
+    .status-badge {
+        padding: 4px 8px;
+        font-size: 11px;
+    }
+ 
+    .badge {
+        padding: 4px 8px;
+        font-size: 11px;
+    }
+ 
+    .alert {
+        padding: 12px 15px;
+        font-size: 13px;
+    }
+ 
+    .doctor-card {
+        padding: 12px;
+    }
+ 
+    .doctor-card img {
+        width: 60px;
+        height: 60px;
+    }
+ 
+    .doctor-name {
+        font-size: 14px;
+    }
+ 
+    .doctor-specialty {
+        font-size: 12px;
+    }
+}
+ 
+/* Mobile - 400px and below (small phones) */
+@media (max-width: 400px) {
+    .topbar {
+        padding: 10px 12px;
+    }
+ 
+    .topbar h1 {
+        font-size: 14px;
+    }
+ 
+    .page-title {
+        font-size: 16px;
+    }
+ 
+    .nav-links span {
+        font-size: 10px;
+        padding: 3px 6px;
+    }
+ 
+    .card {
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+ 
+    .grid {
+        gap: 10px;
+    }
+ 
+    .stat-value {
+        font-size: 20px;
+    }
+ 
+    .btn-group {
+        flex-direction: column;
+        gap: 5px;
+    }
+ 
+    button {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+ 
+    .modal-content {
+        padding: 12px;
+    }
+ 
+    table {
+        font-size: 10px;
+    }
+ 
+    th,
+    td {
+        padding: 4px;
+    }
+ 
+    input,
+    select,
+    textarea {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+}
+ 
+/* Landscape Orientation */
+@media (max-height: 600px) and (orientation: landscape) {
+    .topbar {
+        padding: 10px 20px;
+    }
+ 
+    .sidebar {
+        height: auto;
+        max-height: 100vh;
+        overflow-y: auto;
+    }
+ 
+    .main-content {
+        margin-top: 60px;
+        padding: 15px;
+        min-height: auto;
+    }
+ 
+    .card {
+        margin-bottom: 15px;
+    }
+ 
+    .page-title {
+        margin-bottom: 12px;
+        font-size: 20px;
+    }
+}
+ 
+/* Print Styles */
+@media print {
+    .topbar,
+    .sidebar,
+    .breadcrumb,
+    .btn-group,
+    button,
+    .modal {
+        display: none;
+    }
+ 
+    .main-content {
+        margin-left: 0;
+        margin-top: 0;
+        padding: 0;
+    }
+ 
+    .screen {
+        page-break-after: always;
+    }
+ 
+    body {
+        background: white;
+    }
+ 
+    .card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        page-break-inside: avoid;
+    }
+ 
+    table {
+        page-break-inside: avoid;
+    }
+ 
+    .page-title {
+        color: #000;
+    }
+}
+ 
+/* Accessibility - Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+ 
+/* Accessibility - Dark Mode Preference */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: #faf9f9;
+        color: #f0f0f0;
+    }
+ 
+    .card,
+    .sidebar,
+    .modal-content {
+        background: #f9f8f8;
+        color: #0a0a0a;
+    }
+ 
+    .form-group label,
+    .info-label,
+    .breadcrumb {
+        color: #b0b0b0;
+    }
+ 
+    input,
+    select,
+    textarea {
+        background: #333;
+        color: #f0f0f0;
+        border-color: #444;
+    }
+ 
+    table th {
+        background: #333;
+        color: #f0f0f0;
+    }
+ 
+    table td {
+        border-bottom-color: #444;
+    }
+ 
+    tr:hover {
+        background: #eee2e2;
+    }
+}
