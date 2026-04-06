@@ -13,7 +13,7 @@ define('DB_PORT', 3306);
 // Application Configuration
 define('APP_NAME', 'Patient Module');
 define('APP_VERSION', '1.0.0');
-define('APP_URL', 'http://localhost/patient-module');
+define('APP_URL', 'http://127.0.0.1/Patient-Module');
 define('APP_ENV', 'development'); // development or production
 
 // JWT Configuration
@@ -28,10 +28,10 @@ define('ALLOWED_FILE_TYPES', ['pdf', 'jpg', 'jpeg', 'png', 'doc', 'docx']);
 
 // CORS Configuration
 define('ALLOWED_ORIGINS', [
-    'http://localhost:3000',
-    'http://localhost:8000',
-    'http://127.0.0.1:3000',
-    'http://127.0.0.1:8000'
+    'http://localhost',
+    'http://127.0.0.1',
+    'http://localhost/Patient-Module',
+    'http://127.0.0.1/Patient-Module'
 ]);
 
 // Email Configuration

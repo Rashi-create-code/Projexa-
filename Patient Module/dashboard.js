@@ -1,24 +1,39 @@
 // ============================================
-// DASHBOARD SCREEN
+// DASHBOARD SCREEN - FETCHES FROM DATABASE
 // ============================================
 
 function loadDashboard(contentElement) {
-    const html = `
+    contentElement.innerHTML = loadingHTML();
+
+    apiFetch('dashboard').then(res => {
+        if (!res.success) {
+            contentElement.innerHTML = noDataHTML('Failed to load dashboard');
+            return;
+        }
+
+        const d = res.data;
+        const stats = d.stats;
+        const apts = d.recentAppointments || [];
+        const prescriptions = d.recentPrescriptions || [];
+        const lastVisit = d.lastVisit;
+        const vitals = d.vitals;
+
+        contentElement.innerHTML = `
         <div class="grid grid-4">
             <div class="stat-box blue">
-                <div class="stat-value">3</div>
+                <div class="stat-value">${stats.upcomingAppointments}</div>
                 <div class="stat-label">Upcoming Appointments</div>
             </div>
             <div class="stat-box green">
-                <div class="stat-value">$2,450</div>
+                <div class="stat-value">${formatCurrency(stats.totalDue)}</div>
                 <div class="stat-label">Total Due</div>
             </div>
             <div class="stat-box orange">
-                <div class="stat-value">5</div>
+                <div class="stat-value">${stats.activePrescriptions}</div>
                 <div class="stat-label">Active Prescriptions</div>
             </div>
             <div class="stat-box red">
-                <div class="stat-value">2</div>
+                <div class="stat-value">${stats.pendingTests}</div>
                 <div class="stat-label">Pending Tests</div>
             </div>
         </div>
@@ -29,22 +44,17 @@ function loadDashboard(contentElement) {
                     <span>📅 Upcoming Appointments</span>
                     <button class="btn-primary btn-small" onclick="showScreen('appointments')">View All</button>
                 </div>
+                ${apts.length === 0 ? noDataHTML('No upcoming appointments') : `
                 <table>
+                    <tr><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th></tr>
+                    ${apts.map(apt => `
                     <tr>
-                        <th>Doctor</th>
-                        <th>Date</th>
-                        <th>Time</th>
-                        <th>Status</th>
-                    </tr>
-                    ${APPOINTMENTS_DATA.slice(0, 3).map(apt => `
-                        <tr>
-                            <td>${apt.doctor}</td>
-                            <td>${formatDate(apt.date)}</td>
-                            <td>${apt.time}</td>
-                            <td>${getStatusBadge(apt.status)}</td>
-                        </tr>
-                    `).join('')}
-                </table>
+                        <td>${apt.doctor || 'N/A'}</td>
+                        <td>${formatDate(apt.appointment_date)}</td>
+                        <td>${apt.appointment_time}</td>
+                        <td>${getStatusBadge(apt.status)}</td>
+                    </tr>`).join('')}
+                </table>`}
             </div>
 
             <div class="card">
@@ -52,20 +62,16 @@ function loadDashboard(contentElement) {
                     <span>💊 Recent Prescriptions</span>
                     <button class="btn-primary btn-small" onclick="showScreen('prescriptions')">View All</button>
                 </div>
+                ${prescriptions.length === 0 ? noDataHTML('No active prescriptions') : `
                 <table>
+                    <tr><th>Medicine</th><th>Dosage</th><th>Status</th></tr>
+                    ${prescriptions.map(p => `
                     <tr>
-                        <th>Medicine</th>
-                        <th>Dosage</th>
-                        <th>Status</th>
-                    </tr>
-                    ${PRESCRIPTIONS_DATA.slice(0, 3).map(presc => `
-                        <tr>
-                            <td>${presc.medicine}</td>
-                            <td>${presc.dosage}</td>
-                            <td>${getStatusBadge(presc.status)}</td>
-                        </tr>
-                    `).join('')}
-                </table>
+                        <td>${p.medicine_name}</td>
+                        <td>${p.dosage}</td>
+                        <td>${getStatusBadge(p.status)}</td>
+                    </tr>`).join('')}
+                </table>`}
             </div>
         </div>
 
@@ -74,19 +80,19 @@ function loadDashboard(contentElement) {
                 <div class="card-title">📊 Health Summary</div>
                 <div class="info-group">
                     <div class="info-label">Last Visit</div>
-                    <div class="info-value">April 18, 2024 - ${MEDICAL_RECORDS_DATA.visits[0].doctor}</div>
+                    <div class="info-value">${lastVisit ? formatDate(lastVisit.visit_date) + ' - ' + lastVisit.doctor : 'No visits yet'}</div>
                 </div>
                 <div class="info-group">
                     <div class="info-label">Blood Pressure</div>
-                    <div class="info-value">120/80 mmHg (Normal)</div>
+                    <div class="info-value">${vitals ? vitals.blood_pressure + ' mmHg' : 'N/A'}</div>
                 </div>
                 <div class="info-group">
                     <div class="info-label">Weight</div>
-                    <div class="info-value">75 kg</div>
+                    <div class="info-value">${vitals ? vitals.weight + ' kg' : 'N/A'}</div>
                 </div>
                 <div class="info-group">
                     <div class="info-label">BMI</div>
-                    <div class="info-value">25.2 (Normal)</div>
+                    <div class="info-value">${vitals ? vitals.bmi : 'N/A'}</div>
                 </div>
             </div>
 
@@ -99,39 +105,6 @@ function loadDashboard(contentElement) {
                     <button class="btn-primary" onclick="showScreen('billing')">💰 View Billing</button>
                 </div>
             </div>
-        </div>
-
-        <div class="card mt-20">
-            <div class="card-title">📈 Recent Activity</div>
-            <table>
-                <tr>
-                    <th>Date</th>
-                    <th>Activity</th>
-                    <th>Type</th>
-                </tr>
-                <tr>
-                    <td>Apr 20, 2024</td>
-                    <td>Invoice INV-2024-001 created</td>
-                    <td><span class="badge badge-blue">Billing</span></td>
-                </tr>
-                <tr>
-                    <td>Apr 18, 2024</td>
-                    <td>Appointment with Dr. Sarah Lee</td>
-                    <td><span class="badge badge-green">Appointment</span></td>
-                </tr>
-                <tr>
-                    <td>Apr 15, 2024</td>
-                    <td>Payment of $500 received</td>
-                    <td><span class="badge badge-green">Payment</span></td>
-                </tr>
-                <tr>
-                    <td>Apr 10, 2024</td>
-                    <td>Lab test results uploaded</td>
-                    <td><span class="badge badge-orange">Lab</span></td>
-                </tr>
-            </table>
-        </div>
-    `;
-
-    contentElement.innerHTML = html;
+        </div>`;
+    });
 }

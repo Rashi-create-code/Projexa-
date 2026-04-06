@@ -1,77 +1,96 @@
 // ============================================
-// AUTHENTICATION UTILITY
+// AUTHENTICATION UTILITY - REAL API
 // ============================================
 
 const AUTH = {
-    isAuthenticated: function() {
+    isAuthenticated: function () {
         return !!localStorage.getItem('auth_token');
     },
 
-    getCurrentUser: function() {
+    getCurrentUser: function () {
         const userData = localStorage.getItem('user_data');
         return userData ? JSON.parse(userData) : null;
     },
 
-    getToken: function() {
+    getToken: function () {
         return localStorage.getItem('auth_token');
     },
 
-    isTokenExpired: function() {
-        const userData = this.getCurrentUser();
-        if (!userData || !userData.loginTime) return true;
-
-        const loginTime = new Date(userData.loginTime);
-        const currentTime = new Date();
-        const diffMinutes = (currentTime - loginTime) / (1000 * 60);
-
-        return diffMinutes > 1440;
+    getHeaders: function () {
+        return {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.getToken()
+        };
     },
 
-    verify: function() {
+    verify: function () {
         if (!this.isAuthenticated()) {
             window.location.href = 'login.html';
             return false;
         }
-
-        if (this.isTokenExpired()) {
-            this.logout();
-            alert('Session expired. Please login again.');
-            return false;
-        }
-
         return true;
     },
 
-    login: function(email, password) {
-        return new Promise((resolve, reject) => {
-            setTimeout(() => {
-                if (email === 'john.doe@email.com' && password === 'password123') {
-                    const userData = {
-                        id: 'PAT-123456',
-                        name: 'John Doe',
-                        email: email,
-                        loginTime: new Date().toISOString()
-                    };
-
-                    const token = 'dummy-token';
-
-                    localStorage.setItem('auth_token', token);
-                    localStorage.setItem('user_data', JSON.stringify(userData));
-
-                    resolve({ success: true, user: userData });
-                } else {
-                    reject({ success: false, message: 'Invalid credentials' });
-                }
-            }, 500);
+    login: function (email, password) {
+        return fetch('http://127.0.0.1/Patient-Module/api/auth.php?action=login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                localStorage.setItem('auth_token', data.data.token);
+                localStorage.setItem('user_data', JSON.stringify({
+                    id: data.data.patient_id,
+                    dbId: data.data.id,
+                    name: data.data.name,
+                    email: data.data.email,
+                    phone: data.data.phone,
+                    avatar: data.data.avatar,
+                    loginTime: new Date().toISOString()
+                }));
+                return data;
+            } else {
+                throw data;
+            }
         });
     },
 
-    // ✅ FIXED LOGOUT
-    logout: function() {
-        localStorage.removeItem('auth_token');
-        localStorage.removeItem('user_data');
-        localStorage.removeItem('user_preferences');
+    register: function (formData) {
+        return fetch('http://127.0.0.1/Patient-Module/api/auth.php?action=register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(formData)
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                localStorage.setItem('auth_token', data.data.token);
+                localStorage.setItem('user_data', JSON.stringify({
+                    id: data.data.patient_id,
+                    dbId: data.data.id,
+                    name: data.data.name,
+                    email: data.data.email,
+                    phone: data.data.phone,
+                    loginTime: new Date().toISOString()
+                }));
+                return data;
+            } else {
+                throw data;
+            }
+        });
+    },
 
-        window.location.href = 'login.html'; // 🔥 important fix
+    logout: function () {
+        fetch('http://127.0.0.1/Patient-Module/api/auth.php?action=logout', {
+            method: 'POST',
+            headers: this.getHeaders()
+        }).finally(() => {
+            localStorage.removeItem('auth_token');
+            localStorage.removeItem('user_data');
+            localStorage.removeItem('user_preferences');
+            window.location.href = 'login.html';
+        });
     }
 };
